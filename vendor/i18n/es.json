@@ -1,0 +1,22 @@
+{
+  "menu.main.exit": "Salir",
+  "port.cli.help": "Uso: auditor_generico --tipo MODO [--archivo RUTA] [--esperado SHA256] [--dry-run] [--json]{nl}Modos disponibles: fichero-info, checksum, wifi-estado. --menu lista todos los modos; --idioma/--lang es|en cambia el idioma.",
+  "port.menu.choice": "Elige un número:",
+  "port.menu.digest": "SHA-256 esperado (opcional):",
+  "port.menu.path": "Ruta del fichero:",
+  "port.menu.title": "Modos de Generic Auditor",
+  "port.result.arguments": "Argumentos no válidos; consulta --help.",
+  "port.result.dependency": "No está disponible la utilidad de Wi-Fi del sistema.",
+  "port.result.file": "Se requiere un fichero regular local, sin enlaces ni puntos de reanálisis.",
+  "port.result.insufficient": "No hay evidencia suficiente para verificar el resultado.",
+  "port.result.mismatch": "El SHA-256 no coincide con el digest esperado.",
+  "port.result.ok": "Consulta completada.",
+  "port.result.out_of_scope": "Este modo está fuera del alcance defensivo del port.",
+  "port.result.pending": "Este modo está pendiente en este port.",
+  "port.result.planned": "Plan válido; no se ejecutó la operación.",
+  "port.result.unknown": "Modo desconocido.",
+  "port.state.adapted": "adaptado",
+  "port.state.out_of_scope": "fuera de alcance",
+  "port.state.pending": "pendiente",
+  "port.state.ported": "portado"
+}

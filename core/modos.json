@@ -1,0 +1,400 @@
+{
+  "aliases": {
+    "asshole": "sshole",
+    "bitacora": "eventos",
+    "ble": "ble-recon",
+    "brotli": "node2shell",
+    "captura": "captura-wifi",
+    "conectar": "wifi-conectar",
+    "cred": "cred-scan",
+    "cve": "php-cve",
+    "deauth": "wifi-deauth",
+    "dni": "dni-utils",
+    "enterprise": "wifi-enterprise",
+    "escanear": "wifi-escanear",
+    "escaneo-vivo": "live-scan",
+    "estatico": "php-static",
+    "evil-capture": "wifi-evil-capture",
+    "evil-twin": "wifi-evil-twin",
+    "firmware": "firmware-yara",
+    "ftp": "ftp-brute",
+    "java": "java-audit",
+    "jvm": "java-audit",
+    "krack": "wifi-krack",
+    "litellm": "litellm-check",
+    "mac": "wifi-mac",
+    "mitm": "mitm-arp",
+    "monitor": "wifi-monitor",
+    "multi": "wifi-multi",
+    "node": "node2shell",
+    "osint-url": "osint",
+    "owasp": "web-owasp",
+    "php": "php-audit",
+    "php2shell": "php-cve",
+    "pins": "wps-pins",
+    "pmkid": "wifi-pmkid",
+    "probe": "wpsplinter-probar",
+    "reset": "wifi-reset",
+    "sdr": "sdr-check",
+    "ssh": "ssh-brute",
+    "super": "wifi-super",
+    "super-multiattack": "wifi-super",
+    "supermultiattack": "wifi-super",
+    "url-osint": "osint",
+    "validas": "wifi-validas",
+    "vivo": "live-scan",
+    "wep": "wifi-wep",
+    "wpa3": "wifi-wpa3",
+    "wps": "wifi-wps-pin",
+    "wps-scan": "wifi-wps-scan",
+    "wpsplinter": "wifi-wpsplinter"
+  },
+  "modes": [
+    {
+      "name": "fichero-info",
+      "origin": "port",
+      "status": "portado"
+    },
+    {
+      "name": "checksum",
+      "origin": "port",
+      "status": "portado"
+    },
+    {
+      "name": "wifi-estado",
+      "origin": "port",
+      "status": "adaptado"
+    },
+    {
+      "name": "ble-recon",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "bt-audit",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "bt-gatt",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "bt-probe",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "bt-scan",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "captura-wifi",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "captura-wps",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "cert-crack",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "cred-scan",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "demo",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "dni-utils",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "eventos",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "firmware-yara",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "ftp-brute",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "java-audit",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "litellm-check",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "live-scan",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "mascara-larga",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "mitm-arp",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "node2shell",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "osint",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "pdf-permisos",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "php-audit",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "php-checklist",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "php-cve",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "php-static",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "reaver-largo",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "sdr-check",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "ssh-brute",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "sshole",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "test",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "variantes",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wasm",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "web-basic",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "web-login",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "web-owasp",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "web-sqli",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-conectar",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-deauth",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-enterprise",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-escanear",
+      "origin": "extra",
+      "status": "pendiente"
+    },
+    {
+      "name": "wifi-evil-capture",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-evil-twin",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-kr00k",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-krack",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-mac",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-monitor",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-multi",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-pmkid",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-reset",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-super",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-validas",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-wep",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-wpa3",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-wps-pin",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-wps-scan",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi-wpsplinter",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wps-pins",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wpsplinter-probar",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "zip-conocido",
+      "origin": "extra",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "archivo",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "auto",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "externo",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "hash",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "office",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    },
+    {
+      "name": "wifi",
+      "origin": "legacy",
+      "status": "fuera-de-alcance"
+    }
+  ],
+  "schema_version": 1
+}

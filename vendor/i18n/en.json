@@ -1,0 +1,22 @@
+{
+  "menu.main.exit": "Exit",
+  "port.cli.help": "Usage: auditor_generico --tipo MODE [--archivo PATH] [--esperado SHA256] [--dry-run] [--json]{nl}Available modes: fichero-info, checksum, wifi-estado. --menu lists all modes; --idioma/--lang es|en selects the language.",
+  "port.menu.choice": "Choose a number:",
+  "port.menu.digest": "Expected SHA-256 (optional):",
+  "port.menu.path": "File path:",
+  "port.menu.title": "Generic Auditor modes",
+  "port.result.arguments": "Invalid arguments; see --help.",
+  "port.result.dependency": "The system Wi-Fi utility is not available.",
+  "port.result.file": "A regular local file without symbolic links or reparse points is required.",
+  "port.result.insufficient": "Insufficient evidence to verify the result.",
+  "port.result.mismatch": "SHA-256 does not match the expected digest.",
+  "port.result.ok": "Query completed.",
+  "port.result.out_of_scope": "This mode is outside the defensive scope of this port.",
+  "port.result.pending": "This mode is pending in this port.",
+  "port.result.planned": "Valid plan; the operation was not executed.",
+  "port.result.unknown": "Unknown mode.",
+  "port.state.adapted": "adapted",
+  "port.state.out_of_scope": "out of scope",
+  "port.state.pending": "pending",
+  "port.state.ported": "ported"
+}

@@ -1,0 +1,55 @@
+kit-auditoria-claves
+Copyright 2026 Ignacio Benito Herrero
+
+This product includes software developed at
+the RainbowCrack Project by Zhu Shuanglei <shuanglei@hotmail.com>
+(rainbowcrack/src/, version 1.2, patched to build with modern g++ and
+OpenSSL). Its terms are in rainbowcrack/disclaimer.txt.
+
+This product includes software developed by Quentin Kaiser
+(third_party/broadcom-wps/broadcom_fingerprint.py and
+third_party/broadcom-wps/broadcom_wps_monitor.yar, MIT License; see
+third_party/broadcom-wps/LICENSE). They are the WPSplinter fingerprinter
+and YARA rules used by the wifi-wpsplinter, wpsplinter-probar and
+firmware-yara modes.
+
+Third-party material referenced or downloaded (not redistributed here):
+
+- SecLists wordlists (https://github.com/danielmiessler/SecLists),
+  MIT License. Downloaded on demand by wordlists/descargar_wordlists.sh
+  and excluded from this repository by .gitignore.
+- hashcat (https://hashcat.net/hashcat/), MIT License. External binary;
+  the kit only invokes it.
+- John the Ripper jumbo (https://www.openwall.com/john/), GPLv2+.
+  External binary; the kit only invokes it.
+- aircrack-ng suite (https://www.aircrack-ng.org/), GPLv2+. External
+  binaries invoked by the WiFi capture scripts.
+- bettercap (https://www.bettercap.org/), GPLv3. External binary invoked
+  by the mitm-arp mode.
+- Reaver / wash (https://github.com/tgrcarlson/reaver), GPLv2. External
+  binary invoked by the WPS modes.
+- bkcrack (https://github.com/kimci86/bkcrack), MIT License. External
+  binary invoked by the zip-conocido mode.
+- Scapy (https://www.scapy.net/), GPLv2+. Python library imported at
+  runtime by the WPSplinter fingerprinter; not redistributed here.
+- php2shell (https://github.com/Masriyan/php2shell), MIT License,
+  Copyright (c) 2026 sudo3rs (Mas Rian). Vendored at
+  third_party/php2shell/php2shell.py with its LICENSE; invoked by the
+  php-cve mode to verify the session.upload_progress poisoning primitive
+  of CVE-2026-109618/CVE-2026-109619. The static-analysis rule catalogue
+  of php-static is original work inspired by swisskyrepo/
+  Vulny-Code-Static-Analysis, SrLiath/vuln-scan (MIT) and FeeiCN/Cobra
+  (MIT), none of which are redistributed here; the web-owasp probe set
+  follows the OWASP Top 10 test ideas from blog.frohrer.com.
+- Brotli (Google's Python `Brotli` package), MIT License. Imported at
+  runtime by the node2shell mode (CVE-2026-111497 probes) to build valid
+  and mutated streams; not redistributed here. Node.js itself is an
+  external runtime and is not redistributed.
+- The litellm-check mode's indicators (file names, /tmp markers, C2
+  endpoint, compromised release 1.107.0) are factual data derived from
+  Microsoft Security Blog's 2026-10-23 analysis of the LiteLLM supply
+  chain compromise; no code is redistributed.
+- The sshole mode's per-branch fixed-version table and technical
+  description of CVE-2026-123158 (*sshole) are factual data derived from
+  Cycode's and Orca Security's 2026-11-05 advisories; no code is
+  redistributed.

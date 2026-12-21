@@ -1,0 +1,30 @@
+name: Portable checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check launcher when present
+        run: |
+          if [ -f auditor_generico.sh ]; then
+            bash -n auditor_generico.sh
+            shellcheck -x auditor_generico.sh
+          fi
+      - name: Exercise portable code without network hardware
+        run: |
+          python3 -m compileall -q core vendor tests tools
+          python3 -m unittest discover -s tests
+          python3 vendor/i18n.py --comprobar
+      - name: Verify the upstream allowlist and mode metadata
+        run: |
+          git clone --no-checkout https://github.com/nachobh/generic-auditor.git "$RUNNER_TEMP/generic-auditor-upstream"
+          python3 tools/sync_upstream.py --check --upstream "$RUNNER_TEMP/generic-auditor-upstream"

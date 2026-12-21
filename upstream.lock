@@ -1,0 +1,25 @@
+{
+  "catalog_subsets": {
+    "i18n/en.json": {
+      "destination": "vendor/i18n/en.json",
+      "keys": [
+        "menu.main.exit"
+      ]
+    },
+    "i18n/es.json": {
+      "destination": "vendor/i18n/es.json",
+      "keys": [
+        "menu.main.exit"
+      ]
+    }
+  },
+  "commit": "185842b465adb68e79e506559c674a03d4cad878",
+  "name_metadata_source": "auditor_generico.sh",
+  "url": "https://github.com/nachobh/generic-auditor",
+  "vendor_patches": [],
+  "verbatim": {
+    "LICENSE": "LICENSE",
+    "NOTICE": "NOTICE",
+    "i18n.py": "vendor/i18n.py"
+  }
+}
