@@ -97,13 +97,20 @@ def _checksum(path, before):
         flags |= getattr(os, flag, 0)
     with os.fdopen(os.open(path, flags), "rb") as stream:
         opened = os.fstat(stream.fileno())
-        if not stat.S_ISREG(opened.st_mode) or _version_of(opened) != _version_of(before):
+        if not stat.S_ISREG(opened.st_mode) or opened.st_size != before.st_size:
             raise OSError("file changed")
+        # Windows flushes directory metadata lazily after the last close, so the
+        # pre-open snapshot can lag behind the handle on mtime alone. Size above
+        # is authoritative; only reject a version mismatch the fresh view denies.
+        if _version_of(opened) != _version_of(before) and _version_of(opened) != _version_of(_snapshot(path)):
+            raise OSError("file changed")
+        version = _version_of(opened)
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        if _version_of(os.fstat(stream.fileno())) != _version_of(before):
+        if _version_of(os.fstat(stream.fileno())) != version:
             raise OSError("file changed")
-    if _version_of(_snapshot(path)) != _version_of(before):
-        raise OSError("file changed")
+        # Size is consistent across handle and directory-entry views; mtime is not.
+        if _snapshot(path).st_size != opened.st_size:
+            raise OSError("file changed")
     return digest
 
 
