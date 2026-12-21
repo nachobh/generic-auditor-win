@@ -64,7 +64,11 @@ def _linked(st):
 
 
 def _version_of(st):
-    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+    # st_ctime_ns is excluded: creation time is identical across views only for
+    # files Windows itself wrote; handle vs path views disagree under Wine and
+    # for metadata written by foreign tools. Replacement is already caught by
+    # st_ino/st_size/st_mtime_ns.
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns
 
 
 def _snapshot(path):
