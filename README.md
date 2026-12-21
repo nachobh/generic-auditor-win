@@ -110,7 +110,7 @@ Exit codes: 0 verified operation (or valid plan); 1 digest mismatch; 2 usage or 
 
 ## Validation
 
-Native validation pending: neither Windows 10 LTSC x86/x64 nor Windows 11/WOW64 certified. Linux runs portable tests with a `netsh` test double; no network is queried. Both embedded architectures and the direct `.cmd` fallback were also exercised under Wine, which does not certify Windows PowerShell or Windows itself.
+Native cells certified on 2026-12-21 in headless QEMU/KVM with Windows 10 Enterprise LTSC 2021 (build 19044): the win32 bundle on native x86 and the AMD64 bundle on native x64 — Python unittest suite OK, `.cmd` launcher `--version` and checksum rc 0 with valid JSON, unknown modes rc 2, `wifi-estado` rc 3 (`evidence_insufficient`) on a VM without WLAN, as designed. The x86 cell also grounded the anti-TOCTOU fixes (no `st_ctime_ns`; lazy NTFS mtime flush). Linux runs portable tests with a `netsh` test double; no network is queried. Both embedded architectures and the direct `.cmd` fallback were also exercised under Wine, which does not certify Windows PowerShell or Windows itself. Windows 11/WOW64 remain uncertified.
 
 On Windows, run `runtime\python\python.exe -X utf8 -m unittest discover -s tests` from the extracted bundle. Also run `tests\test_win_launcher.ps1` in Windows PowerShell 5.1 under the existing policy (if the policy blocks the test script itself, paste its contents into an interactive session; do not change the policy).
 

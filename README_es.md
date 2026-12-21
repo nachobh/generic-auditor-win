@@ -110,7 +110,7 @@ Códigos: 0 operación verificada (o plan válido); 1 digest distinto; 2 uso o m
 
 ## Validación
 
-Celda nativa pendiente: ni Windows 10 LTSC x86/x64 ni Windows 11/WOW64 certificados. En Linux se ejecutan pruebas portables con un doble de `netsh`; no se consulta ninguna red. Los dos intérpretes embebidos y la ruta directa del `.cmd` se probaron además con Wine, lo que no certifica Windows PowerShell ni Windows.
+Celdas nativas certificadas el 21-12-2026 en QEMU/KVM headless con Windows 10 Enterprise LTSC 2021 (build 19044): el ZIP win32 en x86 nativo y el ZIP AMD64 en x64 nativo — suite unittest Python OK, `--version` y checksum del lanzador `.cmd` rc 0 con JSON válido, modos desconocidos rc 2, `wifi-estado` rc 3 (`evidence_insufficient`) en una VM sin WLAN, como toca. La celda x86 además asentó los arreglos anti-TOCTOU (sin `st_ctime_ns`; flush perezoso de mtime en NTFS). En Linux se ejecutan pruebas portables con un doble de `netsh`; no se consulta ninguna red. Los dos intérpretes embebidos y la ruta directa del `.cmd` se probaron además con Wine, lo que no certifica Windows PowerShell ni Windows. Siguen sin certificar Windows 11/WOW64.
 
 En Windows, desde el bundle, ejecuta `runtime\python\python.exe -X utf8 -m unittest discover -s tests`. Ejecuta también `tests\test_win_launcher.ps1` en Windows PowerShell 5.1 con la política vigente (si la política bloquea el propio archivo de pruebas, pega su contenido en una sesión interactiva, no cambies la política).
 
