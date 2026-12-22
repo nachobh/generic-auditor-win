@@ -20,6 +20,7 @@ Local, read-only diagnostics. No scanning nearby networks, capture, credential r
 | `fichero-info` | — | Ported |
 | `checksum` | — | Ported |
 | `wifi-estado` | — | Adapted |
+| `osint-campana` | `campana-phishing`, `phishing-campana` | Adapted |
 | `ble-recon` | `ble` | Out of scope |
 | `bt-audit` | — | Pending |
 | `bt-gatt` | — | Out of scope |
@@ -90,6 +91,8 @@ Local, read-only diagnostics. No scanning nearby networks, capture, credential r
 `fichero-info` returns type, size and extension without reading contents. `checksum` streams SHA-256: `--esperado HEX` compares it with a trusted digest; otherwise it only computes it. Use regular local paths without symlinks. Capture files are not decoded.
 
 `wifi-estado` runs only `netsh wlan show interfaces`. It returns interface names and recognized states without SSIDs or BSSIDs. Localized, restricted or unrecognized output is inconclusive (exit 3).
+
+`osint-campana` correlates phishing campaigns from saved `.eml` files (a file or a folder as `--archivo`): per-message IOCs (relay IPs, DKIM, Feedback-ID, Message-ID pattern, defanged URLs, query tokens) plus values shared by more than one message — the infrastructure that survives rotating compromised sender domains. Offline by default; `python3 core/extras_osint_campana.py RUTA --enriquecer` adds passive RDAP/crt.sh/rDNS enrichment (rdap.org and crt.sh see your IP). JSON output embeds the full document under `data` (`schema_version: 1`).
 
 ## Usage
 

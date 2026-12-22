@@ -20,6 +20,7 @@ Diagnóstico local y de solo lectura. Sin escaneo de redes vecinas, captura, rec
 | `fichero-info` | — | Portado |
 | `checksum` | — | Portado |
 | `wifi-estado` | — | Adaptado |
+| `osint-campana` | `campana-phishing`, `phishing-campana` | Adaptado |
 | `ble-recon` | `ble` | Fuera de alcance |
 | `bt-audit` | — | Pendiente |
 | `bt-gatt` | — | Fuera de alcance |
@@ -90,6 +91,8 @@ Diagnóstico local y de solo lectura. Sin escaneo de redes vecinas, captura, rec
 `fichero-info` devuelve tipo, tamaño y extensión sin leer el contenido. `checksum` calcula SHA-256 en streaming: con `--esperado HEX` compara con un digest de confianza; sin él solo calcula. Usa rutas locales regulares sin enlaces. Los archivos de captura no se decodifican.
 
 `wifi-estado` solo ejecuta `netsh wlan show interfaces`. Devuelve nombres de interfaz y estados reconocidos, sin SSID ni BSSID. Una salida localizada, restringida o no reconocida es inconcluyente (código 3).
+
+`osint-campana` correlaciona campañas de phishing desde correos `.eml` guardados (un fichero o una carpeta como `--archivo`): IOCs por mensaje (IPs de rebote, DKIM, Feedback-ID, patrón de Message-ID, URLs des-armadas, tokens de consulta) más los valores compartidos por más de un mensaje — la infraestructura que sobrevive a la rotación de dominios remitentes comprometidos. Offline por defecto; `python3 core/extras_osint_campana.py RUTA --enriquecer` añade el enriquecimiento pasivo RDAP/crt.sh/rDNS (rdap.org y crt.sh ven tu IP). Con `--json` el documento completo viaja en `data` (`schema_version: 1`).
 
 ## Uso
 

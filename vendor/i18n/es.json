@@ -1,6 +1,6 @@
 {
   "menu.main.exit": "Salir",
-  "port.cli.help": "Uso: auditor_generico --tipo MODO [--archivo RUTA] [--esperado SHA256] [--dry-run] [--json]{nl}Modos disponibles: fichero-info, checksum, wifi-estado. --menu lista todos los modos; --idioma/--lang es|en cambia el idioma.",
+  "port.cli.help": "Uso: auditor_generico --tipo MODO [--archivo RUTA] [--esperado SHA256] [--dry-run] [--json]{nl}Modos disponibles: fichero-info, checksum, wifi-estado, osint-campana (--archivo = .eml o carpeta). --menu lista todos los modos; --idioma/--lang es|en cambia el idioma.",
   "port.menu.choice": "Elige un número:",
   "port.menu.digest": "SHA-256 esperado (opcional):",
   "port.menu.path": "Ruta del fichero:",

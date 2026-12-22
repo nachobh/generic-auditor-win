@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from vendor.i18n import t
+from core.extras_osint_campana import main as _campana_main
 
 VERSION = "0.1.0"
 REGISTRY = json.loads(Path(__file__).with_name("modos.json").read_text(encoding="utf-8"))
@@ -143,6 +144,26 @@ def run_mode(requested, path=None, expected=None, dry_run=False, as_json=False):
         if dry_run:
             return emit(mode, 0, "planned", {"dry_run": True}, as_json)
         return emit(mode, *wifi_status(), as_json)
+    if mode == "osint-campana":
+        target = Path(str(path))
+        if not target.exists():
+            return emit(mode, 2, "invalid_file", {}, as_json)
+        if dry_run:
+            return emit(mode, 0, "planned", {"dry_run": True}, as_json)
+        if as_json:
+            import contextlib
+            import io
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = _campana_main([str(target), "--json"])
+            try:
+                doc = json.loads(buf.getvalue())
+            except json.JSONDecodeError:
+                doc = {"raw": buf.getvalue()[:2000]}
+            cause = {0: "ok", 2: "invalid_arguments",
+                     3: "evidence_insufficient"}.get(rc, "evidence_insufficient")
+            return emit(mode, rc, cause, doc, as_json)
+        return _campana_main([str(target)])
     try:
         path = _file_path(path)
         before = _snapshot(path)
@@ -249,7 +270,7 @@ def main(argv=None):
             print(f"Generic Auditor {VERSION}")
             return 0
         if args.help:
-            help_text = t("port.cli.help", "Uso: auditor_generico --tipo MODO [--archivo RUTA] [--esperado SHA256] [--dry-run] [--json]{nl}Modos disponibles: fichero-info, checksum, wifi-estado. --menu lista todos los modos; --idioma/--lang es|en cambia el idioma.", nl="\n")
+            help_text = t("port.cli.help", "Uso: auditor_generico --tipo MODO [--archivo RUTA] [--esperado SHA256] [--dry-run] [--json]{nl}Modos disponibles: fichero-info, checksum, wifi-estado, osint-campana (--archivo = .eml o carpeta). --menu lista todos los modos; --idioma/--lang es|en cambia el idioma.", nl="\n")
             if as_json:
                 return emit(None, 0, "ok", {"help": help_text}, True)
             print(help_text)

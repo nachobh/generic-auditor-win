@@ -61,13 +61,32 @@ class PortTests(unittest.TestCase):
         result = self.run_cli('--modo', 'checksum', '--ruta', self.filename, '--json')
         self.assertEqual(self.assert_result(result, 0, 'ok', 'checksum')['digest'], hashlib.sha256(data).hexdigest())
 
+    def test_osint_campana_offline(self):
+        eml = self.cwd / 'phish.eml'
+        eml.write_text(
+            'From: phish@x.test\r\nTo: victim@y.test\r\n'
+            'Subject: Paquete\r\nDate: Mon, 21 Dec 2026 10:00:00 +0000\r\n'
+            'Message-ID: <1797000000000.1.2@x.test>\r\n'
+            'Received: from x ([203.0.113.9]) by y; Mon, 21 Dec 2026 10:00:00 +0000\r\n'
+            '\r\n'
+            'https://landing.example/?839GH120LK=78QWErT\r\n', encoding='utf-8')
+        data = self.assert_result(self.run_cli('--tipo', 'osint-campana', eml.name, '--json'),
+                                  0, 'ok', 'osint-campana')
+        self.assertEqual(data['schema_version'], 1)
+        self.assertEqual(len(data['mensajes']), 1)
+        self.assertEqual(data['mensajes'][0]['ips_relay'], ['203.0.113.9'])
+        self.assertEqual(data['mensajes'][0]['message_id_patron'], 'postfix_numeric_triple')
+        self.assertIn('839GH120LK=78QWErT', data['mensajes'][0]['tokens_consulta'])
+        self.assertNotIn('enriquecimiento', data)
+
     def test_closed_registry_and_all_aliases(self):
         codes = {'pendiente': 'mode_pending', 'fuera-de-alcance': 'mode_out_of_scope'}
         handlers = {name for name, row in cli.MODES.items() if row['status'] in cli.AVAILABLE}
-        self.assertEqual(handlers, {'fichero-info', 'checksum', 'wifi-estado'})
+        self.assertEqual(handlers, {'fichero-info', 'checksum', 'wifi-estado', 'osint-campana'})
         self.assertEqual(len(cli.REGISTRY['modes']), len(cli.MODES))
         self.assertFalse(set(cli.ALIASES) & cli.MODES.keys())
-        for name, target in {**{k: k for k in cli.MODES.keys() - handlers}, **cli.ALIASES}.items():
+        for name, target in {**{k: k for k in cli.MODES.keys() - handlers},
+                             **{k: v for k, v in cli.ALIASES.items() if v not in handlers}}.items():
             with self.subTest(name=name), patch.object(cli, '_snapshot', side_effect=AssertionError), patch.object(
                     cli, 'wifi_status', side_effect=AssertionError), redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()):
                 self.assertEqual(cli.run_mode(name, 'ignored', as_json=True), 2)

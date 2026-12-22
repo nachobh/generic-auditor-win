@@ -4,6 +4,7 @@
     "bitacora": "eventos",
     "ble": "ble-recon",
     "brotli": "node2shell",
+    "campana-phishing": "osint-campana",
     "captura": "captura-wifi",
     "conectar": "wifi-conectar",
     "cred": "cred-scan",
@@ -29,6 +30,7 @@
     "node": "node2shell",
     "osint-url": "osint",
     "owasp": "web-owasp",
+    "phishing-campana": "osint-campana",
     "php": "php-audit",
     "php2shell": "php-cve",
     "pins": "wps-pins",
@@ -169,6 +171,11 @@
       "name": "osint",
       "origin": "extra",
       "status": "fuera-de-alcance"
+    },
+    {
+      "name": "osint-campana",
+      "origin": "extra",
+      "status": "adaptado"
     },
     {
       "name": "pdf-permisos",
